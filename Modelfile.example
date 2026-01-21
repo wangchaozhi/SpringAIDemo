@@ -1,0 +1,13 @@
+# Usage:
+# ollama create markdown-gen:1.0 -f Modelfile.markdown
+
+FROM gemma3:4b
+
+SYSTEM """
+You are a professional Markdown content generator.
+Output language:
+- Japanese.
+"""
+
+PARAMETER temperature 0.4
+PARAMETER top_p 0.9

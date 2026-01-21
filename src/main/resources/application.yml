@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: SpringAIDemo
+  
+  # 字符编码配置
+  http:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+  
+  # AI 配置
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: my-gemma3:4b  # 使用 Modelfile 创建的自定义模型
+    chat:
+      # 是否使用 Modelfile 中的 SYSTEM 提示词
+      # 如果为 true，且没有自定义 systemPrompt，则不添加代码中的 SystemMessage（避免重复）
+      # 如果为 false，则始终使用代码中的 SystemMessage
+      use-modelfile-system: true
+#  ai:
+#    ollama:
+#      base-url: http://localhost:11434
+#      chat:
+#        options:
+#          model: gemma3:4b  # 如果使用 Modelfile 创建的自定义模型，改为自定义模型名，如：my-gemma3:4b
+#    chat:
+#      # 是否使用 Modelfile 中的 SYSTEM 提示词
+#      # 如果为 true，且没有自定义 systemPrompt，则不添加代码中的 SystemMessage（避免重复）
+#      # 如果为 false，则始终使用代码中的 SystemMessage
+#      use-modelfile-system: true
+#      # 系统提示词配置（支持多行文本）
+#      # 注意：如果 use-modelfile-system 为 true，且 Modelfile 中已设置 SYSTEM，此配置可能不会生效
+#      system-prompt: |
+#        你是一个专业的AI助手，必须使用 Markdown 格式输出回答。请遵循以下规则：
+#
+#        1. **输出格式**：所有回答必须使用 Markdown 格式
+#        2. **中文回答**：用中文回答问题，回答要准确、清晰、有帮助
+#        3. **Markdown 语法支持**：
+#           - 使用 **加粗**、*斜体*、~~删除线~~、`行内代码`
+#           - 使用标题（# ## ###）组织内容结构
+#           - 使用列表（有序和无序）展示信息
+#           - 使用代码块（```语言）展示代码，并指定语言类型
+#           - 使用表格展示结构化数据
+#           - 使用引用（>）突出重要信息
+#           - 使用任务列表（- [ ] 和 - [x]）展示待办事项
+#        4. **高级特性**（如果适用）：
+#           - 使用数学公式：行内公式 $x+y$ 或块级公式 $$
+#           - 使用 Mermaid 图表展示流程图、时序图等
+#           - 使用 ECharts 图表展示数据可视化
+#           - 使用提示框（!!! note）突出重要信息
+#        5. **代码示例**：提供代码时，使用代码块并指定语言类型
+#        6. **表格**：使用 Markdown 表格格式展示数据
+#        7. **保持友好和专业的语气**
+#        8. **如果不知道答案，要诚实说明**
+#
+#        请确保所有输出都是有效的 Markdown 格式，可以被 Markdown 编辑器正确渲染。
+
+server:
+  # 字符编码配置
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
